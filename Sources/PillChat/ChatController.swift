@@ -80,6 +80,8 @@ final class ChatController: ObservableObject {
         if shown, isBusy || mode == .picker { return }
         // Inutile de notifier si Messages est au premier plan.
         if NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Sender.messagesID { return }
+        // Ne pas déranger (ou toute autre Concentration) : pas de pilule, même en plein écran.
+        if FocusStatus.isActive { dlog("message reçu pendant une Concentration : pas de notif"); return }
         notify(c, m)
     }
 
@@ -256,6 +258,8 @@ final class ChatController: ObservableObject {
         query = ""
         if shown {
             withAnimation(D.island) { mode = .picker; transient = false }
+            // « Affichée » mais absente de l'écran (autre bureau, fenêtre retirée) : on la remet devant.
+            if !isOnScreen { onVisibility?(true) }
         } else {
             mode = .picker
             transient = false
@@ -278,7 +282,18 @@ final class ChatController: ObservableObject {
     /// Raccourci global / icône de la barre des menus : ouvre les cercles, ou donne le clavier à la pilule affichée.
     /// La pilule ne se ferme que par un double-clic sur sa poignée.
     func toggle() {
-        if shown { focus() } else { openPicker() }
+        dlog("raccourci : \(visibilityDescription)")
+        if isOnScreen { focus() } else { openPicker() }
+    }
+
+    /// La pilule est vraiment visible sur le bureau actuel (pas seulement « affichée » en théorie).
+    var isOnScreen: Bool {
+        guard shown, let panel else { return false }
+        return panel.isVisible && panel.isOnActiveSpace
+    }
+
+    var visibilityDescription: String {
+        "affichée : \(shown), fenêtre visible : \(panel?.isVisible == true), sur ce bureau : \(panel?.isOnActiveSpace == true)"
     }
 
     /// Échap : annule le vocal en cours, sinon rend le clavier à l'app d'avant (la pilule reste affichée).

@@ -299,6 +299,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Relancer l'app (Spotlight, Applications) ouvre la recherche.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        dlog("clic sur l'icône du Dock : \(controller.visibilityDescription)")
         controller.openPicker()
         return false
     }
@@ -507,9 +508,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             item.menu = buildMenu()
             item.button?.performClick(nil)
             item.menu = nil // le clic gauche doit rester une action, pas un menu
-        } else if controller.shown {
+        } else if controller.isOnScreen {
             controller.hide() // clic sur l'icône : masquer la pilule
         } else {
+            dlog("clic sur l'icône de la barre des menus : \(controller.visibilityDescription)")
             controller.openPicker()
         }
     }

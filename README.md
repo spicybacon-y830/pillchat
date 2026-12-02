@@ -4,8 +4,8 @@ Réponds à tes iMessage sans ouvrir Messages : une pilule flottante en haut de 
 
 ## Installer
 
-1. Télécharge **PillChat.zip** dans la dernière [release](https://github.com/spicybacon-y830/pillchat/releases/latest) et ouvre-le.
-2. Glisse **PillChat.app** dans le dossier **Applications**.
+1. Télécharge **PillChat.dmg** dans la dernière [release](https://github.com/spicybacon-y830/pillchat/releases/latest) et ouvre-le.
+2. Dans la fenêtre qui s'ouvre, glisse **PillChat** sur le dossier **Applications**.
 3. Ouvre PillChat. L'app n'est pas signée par Apple : la première fois, macOS refuse de l'ouvrir.
    Va dans **Réglages Système → Confidentialité et sécurité**, tout en bas, et clique **Ouvrir quand même**.
    Si macOS dit que l'app est « endommagée », lance cette commande dans le Terminal puis rouvre-la :
@@ -51,7 +51,7 @@ cp -R build/PillChat.app /Applications/
 open /Applications/PillChat.app
 ```
 
-Pour publier une version : `./scripts/release.sh` produit `build/PillChat.zip`, à joindre à une release GitHub.
+Pour publier une version : `./scripts/release.sh` produit `build/PillChat.dmg`, à joindre à une release GitHub.
 
 Pour garder les autorisations macOS d'une compilation à l'autre, crée un certificat de signature de code nommé **PillChat Dev** dans Trousseau d'accès ; le script l'utilise s'il existe (sinon signature ad hoc).
 
